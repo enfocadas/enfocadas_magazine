@@ -531,8 +531,7 @@ main { padding-bottom: 80px; }
   margin: 0 auto;
   font-size: 1.05rem;
 }
-.article-body p { margin-bottom: 1.3em; }
-.article-body .intertitulo {
+.article-body p { margin-bottom: 1.3em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }.article-body .intertitulo {
   font-family: var(--font-title);
   font-size: 1.3rem;
   color: var(--yellow);
