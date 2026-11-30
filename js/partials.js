@@ -8,7 +8,6 @@ const NAV_ITEMS = [
   { label: 'Análisis de imágenes', href: 'analisis-imagenes.html', page: 'analisis' },
   { label: 'Reportaje', href: 'reportaje.html', page: 'reportaje' },
   { label: 'Encuesta', href: 'encuesta.html', page: 'encuesta' },
-  { label: 'Glosario', href: 'glosario.html', page: 'glosario' },
   { label: 'Conócenos', href: 'conocenos.html', page: 'conocenos' },
 ];
 
@@ -26,7 +25,7 @@ function renderHeader() {
     <div class="bar">
       <div class="nav-left">
         <button class="back-btn" id="backBtn" aria-label="Volver">←</button>
-        <a href="index.html" class="logo">Enfocadas<span class="dot">.</span></a>
+        <a href="index.html" class="logo"><img src="ENFOCADAS-IMAGENES/BRAND-ENFOCADAS/logo-fondo-negro.png" alt="Enfocadas — inicio" width="1429" height="979"></a>
       </div>
       <nav class="main-nav" id="mainNav">${navLinks}</nav>
       <div class="nav-right">
