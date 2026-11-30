@@ -25,7 +25,7 @@ function renderHeader() {
     <div class="bar">
       <div class="nav-left">
         <button class="back-btn" id="backBtn" aria-label="Volver">←</button>
-        <a href="index.html" class="logo"><img src="ENFOCADAS-IMAGENES/BRAND-ENFOCADAS/logo-fondo-negro.png" alt="Enfocadas — inicio" width="1429" height="979"></a>
+        <a href="index.html" class="logo"><img src="ENFOCADAS-IMAGENES/BRAND-ENFOCADAS/logo-fondo-negro.png" alt="Enfocadas — inicio" width="82" height="56"></a>
       </div>
       <nav class="main-nav" id="mainNav">${navLinks}</nav>
       <div class="nav-right">
@@ -117,7 +117,7 @@ function renderSearchResults(query) {
   const box = document.getElementById('searchResults');
   const q = query.trim().toLowerCase();
   if (!q) {
-    box.innerHTML = `<div class="search-empty">Escribe para buscar en perfiles, reportajes, glosario y más…</div>`;
+    box.innerHTML = `<div class="search-empty">Escribe para buscar en perfiles, reportajes y más…</div>`;
     return;
   }
   const results = (window.SEARCH_INDEX || []).filter(item =>
