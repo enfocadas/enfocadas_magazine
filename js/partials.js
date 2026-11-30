@@ -55,7 +55,7 @@ function renderFooter() {
   if (!mount) return;
   mount.innerHTML = `
     <img src="ENFOCADAS-IMAGENES/BRAND-ENFOCADAS/logo-fondo-negro.png" alt="Enfocadas" width="190" height="130" style="margin:0 auto 16px;">
-    <p>Revista digital sobre mujeres detrás y frente al lente.</p>
+    <p>Magazine y colectivo de fotógrafas de conciertos</p>
     <p style="margin-top:10px; opacity:0.6;">© 2026 Valentina Hernández Otero y Laura Sofía Torres Castellanos.<br>
     Tesis de grado en Comunicación Social y Periodismo, Universidad de La Sabana.<br>
     Las fotografías pertenecen a sus respectivas autoras.</p>
