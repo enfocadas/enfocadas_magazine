@@ -54,9 +54,11 @@ function renderFooter() {
   const mount = document.getElementById('site-footer');
   if (!mount) return;
   mount.innerHTML = `
-    <div class="foot-logo">Enfocadas<span style="color:var(--pink)">.</span></div>
+    <img src="ENFOCADAS-IMAGENES/BRAND-ENFOCADAS/logo-fondo-negro.png" alt="Enfocadas" width="190" height="130" style="margin:0 auto 16px;">
     <p>Revista digital sobre mujeres detrás y frente al lente.</p>
-    <p style="margin-top:10px; opacity:0.6;">© ${new Date().getFullYear()} Enfocadas — proyecto en desarrollo.</p>
+    <p style="margin-top:10px; opacity:0.6;">© 2026 Valentina Hernández Otero y Laura Torres.<br>
+    Trabajo de grado en Comunicación Social y Periodismo, Universidad de La Sabana.<br>
+    Las fotografías pertenecen a sus respectivos autores.</p>
   `;
 }
 
