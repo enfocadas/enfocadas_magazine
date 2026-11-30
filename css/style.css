@@ -134,7 +134,8 @@ main { padding-bottom: 80px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
+  padding: 4px 24px;
+  min-height: 64px;
   gap: 16px;
 }
 .nav-left { display: flex; align-items: center; gap: 14px; }
@@ -161,7 +162,7 @@ main { padding-bottom: 80px; }
   align-items: center;
   gap: 6px;
 }
-.logo .dot { color: var(--pink); }
+.logo img { height: 56px; width: auto; }
 
 .main-nav {
   display: flex;
@@ -721,17 +722,6 @@ mark.user-highlight.active { background: var(--pink); }
 }
 .comment-card .cc-delete:hover { color: var(--pink); }
 .comments-empty { color: rgba(253,253,253,0.4); font-size: 0.85rem; font-family: var(--font-subtitle); }
-
-/* ============================================================
-   GLOSARIO
-   ============================================================ */
-.glossary-list { max-width: 760px; margin: 0 auto; }
-.glossary-item {
-  padding: 22px 0;
-  border-bottom: 1px dashed rgba(253,253,253,0.2);
-}
-.glossary-item dt { font-family: var(--font-title); font-size: 1.15rem; color: var(--lavender); margin-bottom: 6px; }
-.glossary-item dd { margin: 0; color: rgba(253,253,253,0.85); }
 
 /* ============================================================
    ENCUESTA
