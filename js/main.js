@@ -2,16 +2,77 @@
    ENFOCADAS — índice de búsqueda, likes/share/repost, comentarios
    ============================================================ */
 
+/* ---------- Idioma ---------- */
+// El idioma sale del atributo lang de <html> (es / en). Cada página en inglés es
+// un archivo aparte con el sufijo -en (perfiles.html ↔ perfiles-en.html).
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'es';
+
+// Páginas que ya tienen versión en inglés (nombre sin .html y sin -en).
+// Cuando termines de traducir una página, agrega su nombre aquí.
+const EN_PAGES = ['index', 'perfiles', 'reportaje'];
+
+const I18N = {
+  es: {
+    like: 'Te gusta este artículo ♡',
+    reposted: 'Reposteado en tu perfil',
+    unreposted: 'Repost eliminado',
+    linkCopied: 'Enlace copiado',
+    igCopied: 'Enlace copiado: pégalo en tu historia o mensaje de Instagram',
+    selectOneParagraph: 'Selecciona texto dentro de un mismo párrafo',
+    commentPlaceholder: 'Escribe tu comentario…',
+    cancel: 'Cancelar',
+    save: 'Guardar',
+    commentSaved: 'Comentario guardado',
+    comments: 'Comentarios',
+    commentsEmpty: 'Selecciona un fragmento del texto y pulsa "Comentar" para dejar el primero.',
+    remove: 'eliminar',
+    comment: '✎ Comentar',
+    dateLocale: 'es-ES',
+  },
+  en: {
+    like: 'You liked this article ♡',
+    reposted: 'Reposted to your profile',
+    unreposted: 'Repost removed',
+    linkCopied: 'Link copied',
+    igCopied: 'Link copied: paste it into your Instagram story or message',
+    selectOneParagraph: 'Select text within a single paragraph',
+    commentPlaceholder: 'Write your comment…',
+    cancel: 'Cancel',
+    save: 'Save',
+    commentSaved: 'Comment saved',
+    comments: 'Comments',
+    commentsEmpty: 'Select a passage of text and click "Comment" to leave the first one.',
+    remove: 'delete',
+    comment: '✎ Comment',
+    dateLocale: 'en-US',
+  },
+};
+const T = I18N[LANG];
+
 /* ---------- Índice de búsqueda global ---------- */
-window.SEARCH_INDEX = [
+const SEARCH_INDEX_ES = [
   { title: 'Girls Just Get It — Faith Nguyen', section: 'Perfiles · Escrito', url: 'perfil-faith-nguyen.html', keywords: 'fotógrafa conciertos música foso festival mujeres arquitectura Boston' },
   { title: 'Perfiles', section: 'Sección', url: 'perfiles.html', keywords: 'escritos video fotógrafas' },
   { title: 'Análisis de imágenes', section: 'Sección', url: 'analisis-imagenes.html', keywords: 'composición fotografía análisis visual' },
   { title: 'Reportaje', section: 'Sección', url: 'reportaje.html', keywords: 'reportaje mujeres fotografía industria' },
   { title: 'Resultados de encuesta', section: 'Sección', url: 'encuesta.html', keywords: 'encuesta datos estadísticas resultados' },
-  { title: 'Glosario', section: 'Sección', url: 'glosario.html', keywords: 'términos definiciones fotografía glosario' },
   { title: 'Conócenos', section: 'Sección', url: 'conocenos.html', keywords: 'equipo sobre nosotras misión' },
 ];
+const SEARCH_INDEX_EN = [
+  { title: 'Girls Just Get It — Faith Nguyen', section: 'Profiles · Written', url: 'perfil-faith-nguyen.html', keywords: 'photographer concerts music pit festival women architecture Boston' },
+  { title: 'Profiles', section: 'Section', url: 'perfiles-en.html', keywords: 'written video photographers' },
+  { title: 'Image analysis', section: 'Section', url: 'analisis-imagenes.html', keywords: 'composition photography visual analysis' },
+  { title: 'Feature story', section: 'Section', url: 'reportaje.html', keywords: 'feature women photography industry' },
+  { title: 'Survey results', section: 'Section', url: 'encuesta.html', keywords: 'survey data statistics results' },
+  { title: 'About us', section: 'Section', url: 'conocenos.html', keywords: 'team about us mission' },
+];
+// Si una página ya tiene versión en inglés, la búsqueda en inglés apunta a ella.
+const SEARCH_INDEX_RAW = LANG === 'en' ? SEARCH_INDEX_EN : SEARCH_INDEX_ES;
+window.SEARCH_INDEX = SEARCH_INDEX_RAW.map(item => {
+  if (LANG !== 'en') return item;
+  const base = item.url.replace(/(-en)?\.html$/, '');
+  return Object.assign({}, item, { url: EN_PAGES.includes(base) ? base + '-en.html' : base + '.html' });
+});
 
 /* ---------- Toast ---------- */
 function showToast(msg) {
@@ -71,7 +132,7 @@ function initSocialBar(slug) {
     localStorage.setItem(likeKeyCount, likeCount);
     localStorage.setItem(likeKeyState, liked ? '1' : '0');
     paint();
-    if (liked) showToast('Te gusta este artículo ♡');
+    if (liked) showToast(T.like);
   });
 
   repostBtn.addEventListener('click', () => {
@@ -80,7 +141,7 @@ function initSocialBar(slug) {
     localStorage.setItem(repostKeyCount, repostCount);
     localStorage.setItem(repostKeyState, reposted ? '1' : '0');
     paint();
-    showToast(reposted ? 'Reposteado en tu perfil' : 'Repost eliminado');
+    showToast(reposted ? T.reposted : T.unreposted);
   });
 
   shareBtn.addEventListener('click', (e) => {
@@ -92,27 +153,28 @@ function initSocialBar(slug) {
   const url = window.location.href;
   const title = document.title;
 
-  shareDropdown.querySelector('[data-share="copy"]').addEventListener('click', () => {
-    navigator.clipboard?.writeText(url).then(() => showToast('Enlace copiado'));
-    shareDropdown.classList.remove('open');
-  });
-  shareDropdown.querySelector('[data-share="whatsapp"]').href =
-    `https://wa.me/?text=${encodeURIComponent(title + ' — ' + url)}`;
-  shareDropdown.querySelector('[data-share="x"]').href =
-    `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
-  shareDropdown.querySelector('[data-share="facebook"]').href =
-    `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-
-  const nativeBtn = shareDropdown.querySelector('[data-share="native"]');
-  if (navigator.share) {
-    nativeBtn.style.display = 'block';
-    nativeBtn.addEventListener('click', () => {
-      navigator.share({ title, url }).catch(() => {});
+  const copyLink = (msg) => {
+    navigator.clipboard?.writeText(url).then(() => showToast(msg));
+  };
+  const igBtn = shareDropdown.querySelector('[data-share="instagram"]');
+  if (igBtn) {
+    igBtn.addEventListener('click', () => {
+      copyLink(T.igCopied);
+      window.open('https://www.instagram.com/', '_blank', 'noopener');
       shareDropdown.classList.remove('open');
     });
-  } else {
-    nativeBtn.style.display = 'none';
   }
+  const copyBtn = shareDropdown.querySelector('[data-share="copy"]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      copyLink(T.linkCopied);
+      shareDropdown.classList.remove('open');
+    });
+  }
+  const wa = shareDropdown.querySelector('[data-share="whatsapp"]');
+  if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(title + ' — ' + url)}`;
+  const xl = shareDropdown.querySelector('[data-share="x"]');
+  if (xl) xl.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
 }
 
 /* ---------- Comentarios estilo Google Docs (solo Reportaje) ---------- */
@@ -153,7 +215,7 @@ function initHighlightComments(slug) {
       toolbar.className = 'selection-toolbar';
       toolbar.style.top = `${window.scrollY + rect.top - 44}px`;
       toolbar.style.left = `${window.scrollX + rect.left}px`;
-      toolbar.innerHTML = `<button type="button">✎ Comentar</button>`;
+      toolbar.innerHTML = `<button type="button">${T.comment}</button>`;
       document.body.appendChild(toolbar);
 
       toolbar.querySelector('button').addEventListener('click', () => {
@@ -170,7 +232,7 @@ function initHighlightComments(slug) {
       mark.className = 'user-highlight';
       range.surroundContents(mark);
     } catch (err) {
-      showToast('Selecciona texto dentro de un mismo párrafo');
+      showToast(T.selectOneParagraph);
       removeFloaters();
       return;
     }
@@ -182,10 +244,10 @@ function initHighlightComments(slug) {
     popover.style.top = `${window.scrollY + rect.bottom + 10}px`;
     popover.style.left = `${window.scrollX + rect.left}px`;
     popover.innerHTML = `
-      <textarea placeholder="Escribe tu comentario…"></textarea>
+      <textarea placeholder="${T.commentPlaceholder}"></textarea>
       <div class="cp-actions">
-        <button type="button" class="cp-cancel">Cancelar</button>
-        <button type="button" class="cp-save">Guardar</button>
+        <button type="button" class="cp-cancel">${T.cancel}</button>
+        <button type="button" class="cp-save">${T.save}</button>
       </div>
     `;
     document.body.appendChild(popover);
@@ -203,12 +265,12 @@ function initHighlightComments(slug) {
       const id = 'c' + Date.now() + Math.floor(Math.random() * 1000);
       mark.dataset.commentId = id;
       const comments = getComments();
-      comments.push({ id, quote: quoteText, text, date: new Date().toLocaleDateString('es-ES') });
+      comments.push({ id, quote: quoteText, text, date: new Date().toLocaleDateString(T.dateLocale) });
       saveComments(comments);
       renderRail();
       popover.remove();
       popover = null;
-      showToast('Comentario guardado');
+      showToast(T.commentSaved);
     });
   }
 
@@ -221,14 +283,14 @@ function initHighlightComments(slug) {
   function renderRail() {
     const comments = getComments();
     if (!comments.length) {
-      rail.innerHTML = `<h4>Comentarios</h4><div class="comments-empty">Selecciona un fragmento del texto y pulsa "Comentar" para dejar el primero.</div>`;
+      rail.innerHTML = `<h4>${T.comments}</h4><div class="comments-empty">${T.commentsEmpty}</div>`;
       return;
     }
-    rail.innerHTML = `<h4>Comentarios (${comments.length})</h4>` + comments.map(c => `
+    rail.innerHTML = `<h4>${T.comments} (${comments.length})</h4>` + comments.map(c => `
       <div class="comment-card" data-id="${c.id}">
         <div class="cc-quote">"${escapeHtml(c.quote)}"</div>
         <div>${escapeHtml(c.text)}</div>
-        <button type="button" class="cc-delete" data-delete="${c.id}">eliminar · ${c.date}</button>
+        <button type="button" class="cc-delete" data-delete="${c.id}">${T.remove} · ${c.date}</button>
       </div>
     `).join('');
 
