@@ -837,3 +837,10 @@ mark.user-highlight.active { background: var(--pink); }
   margin-bottom: 30px;
   display: inline-block;
 }
+
+/* Selector de idioma ES | EN */
+.lang-toggle { display: flex; align-items: center; border: 1px solid rgba(253,253,253,0.35); border-radius: 20px; overflow: hidden; }
+.lang-toggle a { padding: 6px 11px; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--text); opacity: 0.7; }
+.lang-toggle a:hover { opacity: 1; background: rgba(253,253,253,0.08); }
+.lang-toggle a.active { background: var(--yellow); color: var(--ink); opacity: 1; }
+.lang-toggle a.soon { opacity: 0.4; }
